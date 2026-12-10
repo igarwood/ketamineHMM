@@ -17,6 +17,8 @@
 % Specify the number of states to estimate:
 num_states = 5;
 
-[path] = runHMM_simple(spectrogram,time,spec_freq,num_states);
+cl = [12,45]; % color scale
+yl = [0,55]; % y range
+[path] = runHMM_simple(spectrogram,time,spec_freq,num_states,cl,yl);
 % Note the the x axes of figure 1 and 2 are linked -- you can use the 
 % MATLAB figure interface to zoom in or out 

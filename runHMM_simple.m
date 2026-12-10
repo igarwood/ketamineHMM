@@ -1,4 +1,4 @@
-function [path,A,pi,beta_a,beta_b,LL] = runHMM_simple(spectrogram,time,spec_freq,K)
+function [path,A,pi,beta_a,beta_b,LL] = runHMM_simple(spectrogram,time,spec_freq,K,cl,yl)
 
 % Number of times to run the EM algorithm
 Nruns = 5;
@@ -11,8 +11,8 @@ suppressfigs = 0;
 tunit = 'minutes'; % for figures
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
-% Human data: human = 1
-human = 1;
+
+
 
 multisession = 0;
 sessions = 1;
@@ -68,12 +68,12 @@ for k = 1:length(K)
             end
             figure
             ax(1) = plotSpectrogram(spectrogram(ind,:), time_figs(ind), ...
-                spec_freq, human, tunit);
+                spec_freq, cl, tunit, yl);
             figure
             ax(2) = plotPath(path(ind),time_figs(ind), tunit);
             linkaxes(ax,'x')
             figure
-            plotEachState(spectrogram(ind,:), path(ind), spec_freq,human);
+            plotEachState(spectrogram(ind,:), path(ind), spec_freq,cl,yl);
         end
     end
     comptime2 = sum(comptime)/Nruns;
