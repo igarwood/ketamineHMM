@@ -17,7 +17,6 @@ if isscalar(color_scale)
 end
 
 
-
 K = max(path);
 for k = 1:K
     rows = ceil(K/2);
