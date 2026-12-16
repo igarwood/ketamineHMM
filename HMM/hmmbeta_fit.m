@@ -100,7 +100,7 @@ if km_init
     % intial state probabilities
     pi=zeros(L,K);
     for l=1:L
-        pi(l,:)=gamma0((l-1)*N(l)+1,:);
+        pi(l,:)=gamma0(sum(N(1:l-1))+1,:);
     end
 else
     pi = ones(L,K);
