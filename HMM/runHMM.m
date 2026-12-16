@@ -67,7 +67,7 @@ pi = pi{end};
 
 % Determine the probability of each state and observation using the
 % estimated model
-[gamma,alpha,Xi,B] = hmmbeta_test(Y,N,K,beta_a,beta_b, pi,A);
+[alpha,gamma,Xi,B] = hmmbeta_test(Y,N,K,beta_a,beta_b, pi,A);
 
 % Calculate the most likely path:
 path = zeros(1,sum(N));
