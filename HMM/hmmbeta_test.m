@@ -26,6 +26,7 @@ B(B==0) = 1e-12;
 alpha=zeros(sum(N),K);
 beta = ones(sum(N),K);
 
+xi=zeros(sum(N)-L,K*K);
 for n = 1:L
     ind = (sum(N(1:n-1))+1):sum(N(1:n));
     indxi = (sum(N(1:n-1)-1)+1):sum(N(1:n)-1);
@@ -46,7 +47,6 @@ for n = 1:L
     end
     
     gamma=(alpha.*beta); 
-    xi=zeros(sum(N)-L,K*K);
     for i=1:N(n)-1
       t=A.*( alpha(ind(i),:)' * (beta(ind(i+1),:).*B(ind(i+1),:)));
       t(t==0) = 1e-12;
