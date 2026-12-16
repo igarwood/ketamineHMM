@@ -70,7 +70,7 @@ if km_init
         for j = 1:K
             gamma0(ind,j) = kmeans_idx(ind)==j;
             for k = 1:K
-                xi0(indxi,(j-1)*K+k) = (kmeans_idx(ind(1:end-1))==...
+                xi0(indxi,(k-1)*K+j) = (kmeans_idx(ind(1:end-1))==...
                     j & kmeans_idx(ind(2:end))==k);
             end
         end
